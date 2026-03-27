@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Şirket Kayıt - Akıllı Kariyer</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .kutu {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            width: 300px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 10px;
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .btn:hover {
+            background-color: #2ecc71;
+        }
+
+        .link {
+            text-align: center;
+            display: block;
+            margin-top: 10px;
+            color: #3498db;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="kutu">
+        <h2>Şirket Kaydı</h2>
+        <form action="/sirket-kayit" method="POST">
+
+            <label>Şirket Adı:</label>
+            <input type="text" name="form_ad" required placeholder="Örn: Google Türkiye">
+
+            <label>E-Posta:</label>
+            <input type="email" name="form_eposta" required placeholder="ik@sirket.com">
+
+            <label>Şifre:</label>
+            <input type="password" name="form_sifre" required placeholder="******">
+
+            <label>Sektör:</label>
+            <input type="text" name="form_sektor" placeholder="Örn: Yazılım">
+
+            <button type="submit" class="btn">Kaydı Tamamla</button>
+        </form>
+
+        <a href="/" class="link">Ana Sayfaya Dön</a>
+    </div>
+
+</body>
+
+</html>

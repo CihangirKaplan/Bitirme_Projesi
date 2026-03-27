@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Aday Kayıt</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #eef2f3;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .kutu {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            width: 350px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #2980b9;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 10px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .btn:hover {
+            background-color: #2980b9;
+        }
+
+        .link {
+            text-align: center;
+            display: block;
+            margin-top: 10px;
+            color: #7f8c8d;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="kutu">
+        <h2>Öğrenci / Aday Kaydı</h2>
+        <form action="/aday-kayit" method="POST">
+
+            <label>Ad Soyad:</label>
+            <input type="text" name="aday_ad" required placeholder="Örn: Cihangir Kaplan">
+
+            <label>E-Posta:</label>
+            <input type="email" name="aday_eposta" required placeholder="ornek@ogrenci.com">
+
+            <label>Şifre:</label>
+            <input type="password" name="aday_sifre" required placeholder="******">
+
+            <label>Telefon:</label>
+            <input type="text" name="aday_telefon" placeholder="0555...">
+
+            <button type="submit" class="btn">Kayıt Ol</button>
+        </form>
+
+        <a href="/" class="link">Ana Sayfaya Dön</a>
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,15 @@
+# PDF'leri ve CV deposunu komple engelle
+cv_deposu/
+*.pdf
+
+# Visual Studio'nun gereksiz yerel ayar dosyaları
+.vs/
+VSWorkspaceState.json
+DocumentLayout.json
+*.suo
+*.user
+
+# Veritabanı ve geçici dosyalar
+*.sqlite
+bin/
+obj/
