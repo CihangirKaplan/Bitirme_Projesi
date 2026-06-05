@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Aday Değerlendirme | AI-ATS PRO</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --success: #2ec4b6;
+            --info: #3a86ff;
+            --danger: #e63946;
+            --warning: #ff9f1c;
+            --bg: #f8f9fc;
+        }
+
+        body {
+            background-color: var(--bg);
+            font-family: 'Inter', sans-serif;
+            padding-bottom: 50px;
+        }
+
+        .page-header {
+            background: white;
+            padding: 2rem 0;
+            border-bottom: 1px solid #eef2f7;
+            margin-bottom: 2rem;
+        }
+
+        .job-badge {
+            background: #eef2ff;
+            color: var(--primary);
+            padding: 5px 15px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+        }
+
+        /* Filtre Çubuğu */
+        .filter-bar {
+            background: white;
+            padding: 10px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+            margin-bottom: 2rem;
+        }
+
+        .btn-filter {
+            border: none;
+            background: transparent;
+            color: #64748b;
+            font-weight: 600;
+            padding: 8px 20px;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        .btn-filter.active {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 10px rgba(67, 97, 238, 0.3);
+        }
+
+        /* Aday Kartı */
+        .candidate-card {
+            background: white;
+            border-radius: 20px;
+            border: 1px solid #f1f5f9;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .candidate-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .ai-score-circle {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: #f8f9ff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .ai-score-label {
+            font-size: 10px;
+            font-weight: 800;
+            margin-bottom: -3px;
+        }
+
+        .ai-score-value {
+            font-size: 18px;
+            font-weight: 900;
+        }
+
+        .status-badge {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 8px;
+            text-transform: uppercase;
+        }
+
+        .decision-btn {
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 12px;
+            padding: 8px 15px;
+            transition: 0.2s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-accept {
+            color: var(--success);
+            background: #f0fdfa;
+            border: 1px solid #ccfbf1;
+        }
+
+        .btn-accept:hover {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-interview {
+            color: var(--info);
+            background: #eff6ff;
+            border: 1px solid #dbeafe;
+        }
+
+        .btn-interview:hover {
+            background: var(--info);
+            color: white;
+        }
+
+        .btn-reject {
+            color: var(--danger);
+            background: #fef2f2;
+            border: 1px solid #fee2e2;
+        }
+
+        .btn-reject:hover {
+            background: var(--danger);
+            color: white;
+        }
+
+        .empty-state {
+            padding: 100px 0;
+            text-align: center;
+            opacity: 0.5;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="page-header shadow-sm">
+        <div class="container d-flex justify-content-between align-items-center">
+            <div>
+                <span class="job-badge mb-2 d-inline-block">Aktif Değerlendirme</span>
+                <h2 class="fw-bold m-0 text-dark">{{ ilan_basligi }}</h2>
+                <p class="text-muted small m-0 mt-1">Toplam <b>{{ basvurular|length }}</b> aday başvurusu.</p>
+            </div>
+            <a href="/sirket-panel" class="btn btn-outline-secondary rounded-pill fw-bold">
+                <i class="fa-solid fa-arrow-left me-2"></i>Panele Geri Dön
+            </a>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="filter-bar d-flex gap-2 align-items-center justify-content-center shadow-sm">
+            <button class="btn-filter active" data-filter="all">Hepsi</button>
+            <button class="btn-filter" data-filter="Beklemede">Bekleyenler</button>
+            <button class="btn-filter" data-filter="Mülakat">Mülakatlar</button>
+            <button class="btn-filter" data-filter="Kabul">Kabul Edilenler</button>
+            <button class="btn-filter" data-filter="Red">Reddedilenler</button>
+        </div>
+
+        <div class="row" id="candidate-list">
+            {% for b in basvurular %}
+            <div class="col-12 candidate-item" data-status="{{ b[3] }}">
+                <div class="candidate-card shadow-sm">
+                    <div class="d-flex align-items-center gap-4">
+                        <div class="ai-score-circle">
+                            <span class="ai-score-label">AI SKOR</span>
+                            <span class="ai-score-value">%{{ b[2] }}</span>
+                        </div>
+                        <div>
+                            <h5 class="fw-bold mb-0">{{ b[0] }}</h5>
+                            <div class="d-flex gap-3 mt-1 small text-muted">
+                                <span><i class="fa-solid fa-envelope me-1"></i> {{ b[1] }}</span>
+                                <span><i class="fa-solid fa-phone me-1"></i> {{ b[5] }}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex align-items-center gap-4">
+                        <div class="text-end me-3">
+                            <small class="text-muted d-block mb-1">Durum</small>
+                            <span class="status-badge 
+                                {% if b[3] == 'Beklemede' %}bg-warning-subtle text-warning
+                                {% elif b[3] == 'Kabul' %}bg-success-subtle text-success
+                                {% elif b[3] == 'Red' %}bg-danger-subtle text-danger
+                                {% else %}bg-info-subtle text-info{% endif %}">
+                                {{ b[3] }}
+                            </span>
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            <a href="/basvuru-durum-guncelle/{{ b[4] }}/Mülakat" class="decision-btn btn-interview"><i
+                                    class="fa-solid fa-calendar-check me-1"></i> Mülakat</a>
+                            <a href="/basvuru-durum-guncelle/{{ b[4] }}/Kabul" class="decision-btn btn-accept"><i
+                                    class="fa-solid fa-check-circle me-1"></i> Kabul</a>
+                            <a href="/basvuru-durum-guncelle/{{ b[4] }}/Red" class="decision-btn btn-reject"><i
+                                    class="fa-solid fa-times-circle me-1"></i> Red</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <div class="empty-state w-100">
+                <i class="fa-solid fa-user-slash fs-1 mb-3"></i>
+                <h4 class="fw-bold">Henüz Başvuru Yok</h4>
+                <p>Bu ilan için henüz bir aday başvurusu bulunamadı reisim.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const filters = document.querySelectorAll('.btn-filter');
+            const items = document.querySelectorAll('.candidate-item');
+
+            filters.forEach(filterBtn => {
+                filterBtn.addEventListener('click', function () {
+                    // Aktif butonu değiştir
+                    filters.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+
+                    const selectedFilter = this.getAttribute('data-filter');
+
+                    items.forEach(item => {
+                        const itemStatus = item.getAttribute('data-status');
+
+                        if (selectedFilter === 'all') {
+                            item.style.display = 'block'; // Hepsini göster
+                        } else {
+                            if (itemStatus === selectedFilter) {
+                                item.style.display = 'block'; // Eşleşeni göster
+                            } else {
+                                item.style.display = 'none'; // Diğerlerini gizle
+                            }
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

@@ -1,9 +1,9 @@
+
 CREATE DATABASE KariyerPlatformuDB;
 GO
 USE KariyerPlatformuDB;
 GO
 
--- 1. Þirketler (Baðýmsýz tablo)
 CREATE TABLE Sirketler (
     SirketID INT PRIMARY KEY IDENTITY(1,1),  
     SirketAdi NVARCHAR(100) NOT NULL,      
@@ -14,7 +14,6 @@ CREATE TABLE Sirketler (
     KayitTarihi DATETIME DEFAULT GETDATE()   
 );
 
--- 2. Adaylar (Baðýmsýz tablo)
 CREATE TABLE Adaylar (
     AdayID INT PRIMARY KEY IDENTITY(1,1),
     AdSoyad NVARCHAR(100) NOT NULL,
@@ -26,7 +25,6 @@ CREATE TABLE Adaylar (
     KayitTarihi DATETIME DEFAULT GETDATE()
 );
 
--- 3. Ilanlar (Sirketler'e baðlý)
 CREATE TABLE Ilanlar (
     IlanID INT IDENTITY(1,1) PRIMARY KEY,
     SirketID INT NOT NULL, 
@@ -37,7 +35,6 @@ CREATE TABLE Ilanlar (
     CONSTRAINT FK_Ilanlar_Sirketler FOREIGN KEY (SirketID) REFERENCES Sirketler(SirketID)
 );
 
--- 4. Basvurular (Ilanlar ve Adaylar'a baðlý tablo)
 CREATE TABLE Basvurular (
     BasvuruID INT PRIMARY KEY IDENTITY(1,1),
     IlanID INT NOT NULL,
@@ -49,9 +46,48 @@ CREATE TABLE Basvurular (
     CONSTRAINT FK_Basvuru_Aday FOREIGN KEY (AdayID) REFERENCES Adaylar(AdayID)
 );
 
+select * from Basvurular
+
 select * from Ilanlar
 INSERT INTO Sirketler (SirketAdi, Eposta, Sifre, Sektor, Aciklama)
 VALUES 
-('Aselsan', 'ik@aselsan.com.tr', '1234', 'Savunma Sanayi', 'Türkiye''nin teknoloji üssü.'),
-('Getir', 'kariyer@getir.com', '1234', 'Yazýlým', 'Dakikalar içinde kapýnda.'),
-('Baykar', 'ik@baykar.com', '1234', 'Havacýlýk', 'Milli Teknoloji Hamlesi.');
+('Aselsan', 'ik@aselsan.com.tr', '1234', 'Savunma Sanayi', 'Tï¿½rkiye''nin teknoloji ï¿½ssï¿½.'),
+('Getir', 'kariyer@getir.com', '1234', 'Yazï¿½lï¿½m', 'Dakikalar iï¿½inde kapï¿½nda.'),
+('Baykar', 'ik@baykar.com', '1234', 'Havacï¿½lï¿½k', 'Milli Teknoloji Hamlesi.');
+
+SELECT IlanID, Baslik FROM Ilanlar; 
+
+ALTER TABLE Basvurular DROP CONSTRAINT FK_Basvuru_Ilan;
+
+ALTER TABLE Basvurular 
+ADD CONSTRAINT FK_Basvuru_Ilan 
+FOREIGN KEY (IlanID) REFERENCES Ilanlar(IlanID);
+
+select * from Adaylar 
+
+select * from Basvurular
+
+DELETE FROM Basvurular WHERE UyumSkoru = 0;
+
+select * from Sirketler
+
+select * from Ilanlar
+
+ALTER TABLE Sirketler
+ADD CONSTRAINT UQ_SirketAdi UNIQUE (SirketAdi);
+
+CREATE TABLE Bildirimler (
+    BildirimID INT PRIMARY KEY IDENTITY(1,1),
+    AdayID INT,
+    Mesaj TEXT,
+    Okundu BIT DEFAULT 0, 
+    Tarih DATETIME DEFAULT GETDATE(),
+    FOREIGN KEY (AdayID) REFERENCES Adaylar(AdayID)
+);
+
+select * from Adaylar where Eposta= 'jessica.gonzalez62@mail.com';
+select * from Adaylar
+select * from Ilanlar where Baslik='head teacher'
+select * from Sirketler
+
+select * from Basvurular

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Sana Uygun İlanlar | AI-ATS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .header-bg {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .ilan-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+            transition: all 0.3s;
+        }
+
+        .ilan-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            border-color: #10b981;
+        }
+
+        .skor-badge {
+            border: 2px solid #10b981;
+            color: #059669;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 800;
+            font-size: 1.2rem;
+            background: #ecfdf5;
+            display: inline-block;
+        }
+
+        .btn-basvur {
+            background-color: #10b981;
+            color: white;
+            font-weight: bold;
+            border-radius: 8px;
+            padding: 8px 25px;
+            transition: 0.2s;
+        }
+
+        .btn-basvur:hover {
+            background-color: #059669;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header-bg">
+        <h1 class="fw-bold"><i class="fa-solid fa-wand-magic-sparkles"></i> Yapay Zeka Kariyer Analizi</h1>
+        <p class="fs-5 mt-2 opacity-75">CV'ndeki yetenekler analiz edildi ve sana en uygun işler bulundu.</p>
+        <a href="/aday-panel" class="btn btn-outline-light rounded-pill mt-3 px-4">← Panele Geri Dön</a>
+    </div>
+
+    <div class="container py-5">
+        <h4 class="text-center text-muted fw-bold mb-4">Senin İçin En Uygun İlk 10 İlan Listeleniyor</h4>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-9">
+
+                {% for ilan in ilanlar %}
+                <div class="ilan-card">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <h3 class="fw-bold text-dark mb-1">{{ ilan.baslik }}</h3>
+                            <p class="text-muted fw-bold mb-3"><i class="fa-solid fa-building me-1"></i> {{ ilan.sirket
+                                }}</p>
+                        </div>
+                        <div class="text-end">
+                            <div class="skor-badge mb-1">%{{ ilan.skor }} Uyumlu</div>
+                            <div class="small text-muted fw-bold">Yapay Zeka Skoru</div>
+                        </div>
+                    </div>
+
+                    <div class="bg-light p-3 rounded-3 mt-3 mb-3">
+                        <span class="fw-bold text-dark d-block mb-1">İlan Özeti:</span>
+                        <span class="text-muted small">{{ ilan.aciklama[:250] }}...</span>
+                    </div>
+
+                    <div class="text-end">
+                        <a href="/basvuru-yap/{{ ilan.ilan_id }}" class="btn btn-basvur">
+                            <i class="fa-solid fa-paper-plane me-1"></i> Tek Tıkla Başvur
+                        </a>
+                    </div>
+                </div>
+                {% else %}
+                <div class="text-center py-5">
+                    <h3 class="text-muted">Maalesef sana uygun bir ilan bulamadık.</h3>
+                    <p>Farklı yetenekler ekleyerek CV'ni güncellemeyi deneyebilirsin.</p>
+                </div>
+                {% endfor %}
+
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

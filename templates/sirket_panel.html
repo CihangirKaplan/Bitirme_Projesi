@@ -3,131 +3,244 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Şirket Yönetim Paneli | AI-ATS</title>
+    <title>Şirket Paneli | AI-ATS</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
+        :root {
+            --primary-color: #4361ee;
+            --secondary-color: #3f37c9;
+            --bg-color: #f8f9fc;
+            --card-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.1);
+        }
+
         body {
-            background-color: #f4f7f6;
+            background-color: var(--bg-color);
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            color: #2d3436;
         }
 
-
-        .navbar {
-            background: linear-gradient(135deg, #212529 0%, #343a40 100%);
+        /* Navbar Tasarımı */
+        .custom-nav {
+            background: white;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+            margin-bottom: 2rem;
         }
 
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
 
-        .card {
+        /* Dashboard Kartları */
+        .stat-card {
+            background: white;
             border: none;
             border-radius: 15px;
+            box-shadow: var(--card-shadow);
+            transition: transform 0.3s ease;
+            overflow: hidden;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Form ve Liste Kutuları */
+        .glass-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: var(--card-shadow);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            height: 100%;
+        }
+
+        .form-control {
+            border-radius: 10px;
+            padding: 0.75rem 1rem;
+            border: 1px solid #e0e0e0;
+            transition: all 0.3s;
+        }
+
+        .form-control:focus {
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.15);
+            border-color: var(--primary-color);
+        }
+
+        /* İlan Listesi Tasarımı */
+        .job-item {
+            padding: 1.25rem;
+            border-radius: 15px;
+            background: #f8f9fa;
+            margin-bottom: 1rem;
+            border: 1px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .job-item:hover {
+            background: white;
+            border-color: var(--primary-color);
             box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
         }
 
-        .ai-btn {
-            background: linear-gradient(45deg, #6f42c1, #0d6efd);
-            color: white;
-            border: none;
-            transition: transform 0.2s, box-shadow 0.2s;
+        /* Badge ve Butonlar */
+        .btn-modern {
+            border-radius: 10px;
+            font-weight: 600;
+            padding: 0.6rem 1.2rem;
+            transition: all 0.3s;
         }
 
-        .ai-btn:hover {
-            transform: translateY(-3px);
-            color: white;
-            box-shadow: 0 8px 20px rgba(111, 66, 193, 0.4);
+        .badge-count {
+            background: #eef2ff;
+            color: var(--primary-color);
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 0.85rem;
         }
 
-        /* İlan Açıklamasını Çok Uzunsa Kesen Kod (Satır Sınırı) */
-        .ilan-aciklama {
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
+        .chart-container {
+            position: relative;
+            height: 200px;
+            width: 100%;
         }
     </style>
 </head>
 
 <body>
-
-    <nav class="navbar navbar-dark mb-4 shadow-sm py-3">
-        <div class="container-fluid px-4">
-            <a class="navbar-brand fw-bold fs-4" href="#">🏢 Şirket Kontrol Merkezi</a>
-            <a href="/cikis" class="btn btn-danger fw-bold px-4 rounded-pill shadow-sm">Çıkış Yap</a>
+    <nav class="custom-nav d-flex justify-content-between align-items-center sticky-top">
+        <a href="/sirket-panel" class="logo-text"><i class="fa-solid fa-briefcase me-2"></i>AI-ATS PRO</a>
+        <div class="d-flex align-items-center gap-3">
+            <span class="text-muted small fw-bold"><i class="fa-solid fa-building me-1"></i> Yönetici Paneli</span>
+            <a href="/cikis" class="btn btn-sm btn-outline-danger fw-bold rounded-pill px-4">Çıkış Yap</a>
         </div>
     </nav>
 
-    <div class="container-fluid px-4">
-        <div class="row mb-4">
-            <div class="col-12">
-                <div class="card bg-white p-4 text-center text-md-start">
-                    <h2 class="fw-bold mb-1 text-dark">Sisteme Hoş Geldiniz! 🚀</h2>
-                    <p class="text-muted mb-0 fs-5">İş ilanlarınızı yönetin ve "Yapay Zeka" motorumuzu kullanarak
-                        binlerce CV arasından en iyi adayları saniyeler içinde bulun.</p>
+    <div class="container">
+        {% with messages = get_flashed_messages() %}
+        {% if messages %}
+        {% for msg in messages %}
+        <div class="alert alert-primary border-0 shadow-sm alert-dismissible fade show rounded-4" role="alert">
+            <i class="fa-solid fa-circle-check me-2"></i> {{ msg }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+        <div class="row g-4 mb-4">
+            <div class="col-md-3">
+                <div class="card stat-card h-100 border-start border-primary border-5">
+                    <div class="card-body">
+                        <div class="stat-icon bg-primary bg-opacity-10 text-primary"><i
+                                class="fa-solid fa-paper-plane"></i></div>
+                        <h6 class="text-muted small text-uppercase">Aktif İlanlar</h6>
+                        <h3 class="fw-bold mb-0">{{ ilan_sayisi }}</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card stat-card h-100 border-start border-success border-5">
+                    <div class="card-body">
+                        <div class="stat-icon bg-success bg-opacity-10 text-success"><i
+                                class="fa-solid fa-user-group"></i></div>
+                        <h6 class="text-muted small text-uppercase">Toplam Başvuru</h6>
+                        <h3 class="fw-bold mb-0">{{ basvuru_sayisi }}</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card stat-card h-100">
+                    <div class="card-body py-2">
+                        <div class="chart-container">
+                            <canvas id="durumGrafigi"></canvas>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
 
-        <div class="row g-4">
-            <div class="col-lg-4">
-                <div class="card p-4 h-100 border-top border-primary border-4">
-                    <h4 class="fw-bold mb-4 text-primary">➕ Yeni İlan Yayınla</h4>
+        <div class="row g-4 mb-5">
+            <div class="col-lg-5">
+                <div class="glass-card">
+                    <h4 class="fw-bold mb-4"><i class="fa-solid fa-plus-circle text-primary me-2"></i>Yeni İlan Yayınla
+                    </h4>
                     <form action="/ilan-ekle" method="POST">
                         <div class="mb-3">
-                            <label class="form-label fw-bold text-secondary">İlan Başlığı</label>
-                            <input type="text" class="form-control bg-light" name="baslik"
+                            <label class="form-label small fw-bold">İlan Başlığı</label>
+                            <input type="text" class="form-control" name="baslik"
                                 placeholder="Örn: Senior Python Developer" required>
                         </div>
                         <div class="mb-3">
-                            <label class="form-label fw-bold text-secondary">Aranan Yetenekler</label>
-                            <input type="text" class="form-control bg-light" name="ozellikler"
-                                placeholder="Örn: Python, SQL, Machine Learning" required>
+                            <label class="form-label small fw-bold">Aranan Nitelikler</label>
+                            <input type="text" class="form-control" name="nitelikler"
+                                placeholder="Örn: Flask, PyTorch, Docker" required>
                         </div>
                         <div class="mb-4">
-                            <label class="form-label fw-bold text-secondary">İlan Detayı / Açıklaması</label>
-                            <textarea class="form-control bg-light" name="aciklama" rows="6"
-                                placeholder="Adayda aradığınız özellikleri ve iş tanımını detaylıca yazın..."
-                                required></textarea>
+                            <label class="form-label small fw-bold">Detaylı İş Açıklaması</label>
+                            <textarea class="form-control" name="aciklama" rows="5"
+                                placeholder="Adaylardan beklentileriniz..." required></textarea>
                         </div>
-                        <button type="submit"
-                            class="btn btn-primary w-100 fw-bold shadow-sm py-2 fs-5 rounded-pill">İlanı Kaydet ve
-                            Yayınla</button>
+                        <button type="submit" class="btn btn-primary btn-modern w-100 shadow-sm">
+                            <i class="fa-solid fa-rocket me-2"></i>Hemen Yayınla
+                        </button>
                     </form>
                 </div>
             </div>
 
-            <div class="col-lg-8">
-                <div class="card p-4 h-100 bg-transparent shadow-none">
-                    <h4 class="fw-bold mb-4 text-dark">📋 Yayınlanan Aktif İlanlarınız</h4>
-
-                    <div class="row">
+            <div class="col-lg-7">
+                <div class="glass-card">
+                    <h4 class="fw-bold mb-4"><i class="fa-solid fa-list-ul text-primary me-2"></i>Yayınlanan İlanlar
+                    </h4>
+                    <div class="overflow-auto" style="max-height: 550px; padding-right: 5px;">
                         {% for ilan in ilanlar %}
-                        <div class="col-12 mb-3">
-                            <div class="card border-0 shadow-sm rounded-4 hover-effect">
-                                <div class="card-body p-4">
-                                    <div class="row align-items-center">
-                                        <div class="col-md-8">
-                                            <h5 class="fw-bold text-dark mb-2 fs-4">{{ ilan[1] }}</h5>
-                                            <p class="text-muted small mb-2"><span
-                                                    class="badge bg-secondary me-1 px-2 py-1">Yetenekler:</span> {{
-                                                ilan[3] }}</p>
-                                            <p class="text-secondary mb-0 ilan-aciklama">{{ ilan[2] }}</p>
-                                        </div>
-                                        <div class="col-md-4 text-md-end mt-3 mt-md-0">
-                                            <a href="/akilli-aday-bul/{{ ilan[0] }}"
-                                                class="btn ai-btn fw-bold px-4 py-3 rounded-pill w-100">
-                                                <span class="fs-5">🤖 YZ ile Aday Bul</span>
-                                            </a>
-                                        </div>
-                                    </div>
+                        <div class="job-item">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <div>
+                                    <h5 class="fw-bold mb-1">{{ ilan[1] }}</h5>
+                                    <span class="badge bg-light text-dark small border">ID: #{{ ilan[0] }}</span>
                                 </div>
+                                <div class="badge-count">
+                                    <i class="fa-solid fa-users-viewfinder me-1"></i> {{ ilan[3] }} Başvuru
+                                </div>
+                            </div>
+                            <p class="text-muted small mb-3">{{ ilan[2][:150] }}...</p>
+                            <div class="d-flex gap-2">
+                                <a href="/ilan-basvurulari/{{ ilan[0] }}"
+                                    class="btn btn-sm btn-primary rounded-pill px-3 fw-bold">
+                                    <i class="fa-solid fa-chart-line me-1"></i>Takip Et
+                                </a>
+                                <a href="/ilan-duzenle/{{ ilan[0] }}"
+                                    class="btn btn-sm btn-outline-warning rounded-pill px-3 fw-bold">
+                                    <i class="fa-solid fa-pen me-1"></i>Düzenle
+                                </a>
+                                <a href="/akilli-aday-bul/{{ ilan[0] }}"
+                                    class="btn btn-sm btn-info text-white rounded-pill px-3 fw-bold">
+                                    <i class="fa-solid fa-robot me-1"></i>AI Analiz
+                                </a>
                             </div>
                         </div>
                         {% else %}
-                        <div class="col-12">
-                            <div
-                                class="alert alert-warning text-center fw-bold rounded-4 p-4 fs-5 border-warning border-2">
-                                ⚠️ Henüz yayınlanmış bir iş ilanınız bulunmuyor. Sol taraftaki paneli kullanarak ilk
-                                ilanınızı oluşturabilirsiniz!
-                            </div>
+                        <div class="text-center py-5">
+                            <img src="https://cdn-icons-png.flaticon.com/512/7486/7486744.png" width="80"
+                                class="opacity-25 mb-3">
+                            <p class="text-muted">Henüz bir ilan yayınlamadınız reisim.</p>
                         </div>
                         {% endfor %}
                     </div>
@@ -137,6 +250,41 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        const bekleyen = Number('{{ grafik.bekleyen }}') || 0;
+        const kabul = Number('{{ grafik.kabul }}') || 0;
+        const red = Number('{{ grafik.red }}') || 0;
+        const mulakat = Number('{{ grafik.mulakat }}') || 0;
+
+        const ctx = document.getElementById('durumGrafigi');
+        new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Bekleyen', 'Kabul', 'Red', 'Mülakat'],
+                datasets: [{
+                    data: [bekleyen, kabul, red, mulakat],
+                    backgroundColor: ['#ffc107', '#28a745', '#dc3545', '#4361ee'],
+                    borderWidth: 0,
+                    hoverOffset: 10
+                }]
+            },
+            options: {
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'right',
+                        labels: {
+                            font: { size: 11, weight: '600' },
+                            padding: 15,
+                            usePointStyle: true
+                        }
+                    }
+                },
+                cutout: '70%'
+            }
+        });
+    </script>
 </body>
 
 </html>

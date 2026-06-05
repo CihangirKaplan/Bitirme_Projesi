@@ -26,7 +26,7 @@ api_url = "https://remotive.com/api/remote-jobs?limit=60"
 try:
     cevap = requests.get(api_url)  # Belirlenen API adresine HTTP GET isteği göndererek verileri çeker.
     veri = cevap.json()         # API'den gelen ham metni, Python'ın anlayacağı JSON (sözlük) yapısına dönüştürür.
-    ilanlar_listesi = veri.get("jobs", [])[:60] # En güncel 60 karışık ilanı alıyorum
+    ilanlar_listesi = veri.get("jobs", [])[:60] 
     
     if not ilanlar_listesi:
         print("API'den veri alınamadı! İnternet bağlantını kontrol et.")
